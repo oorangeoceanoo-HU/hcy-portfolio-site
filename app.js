@@ -329,6 +329,25 @@ function closeCase() {
 
 renderBooks();
 
+function scrollToContact(behavior = "smooth") {
+  const contact = document.querySelector("#contact");
+  if (contact) {
+    window.scrollTo({ top: contact.offsetTop, behavior });
+  }
+}
+
+document.querySelectorAll('a[href="#contact"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    history.pushState(null, "", "#contact");
+    scrollToContact();
+  });
+});
+
+if (window.location.hash === "#contact") {
+  window.requestAnimationFrame(() => window.setTimeout(() => scrollToContact("auto"), 80));
+}
+
 books.addEventListener("click", (event) => {
   const book = event.target.closest(".book-card");
   if (book) openCase(book.dataset.id);
